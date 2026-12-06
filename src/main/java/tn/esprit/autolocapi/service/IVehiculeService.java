@@ -40,4 +40,8 @@ public interface IVehiculeService {
     List<Vehicule> getVehiculesDisponiblesOrderByTarifAsc();
 
     List<Vehicule> getAllVehiculesOrderByTarifDesc();
+
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
+    List<Object[]> countVehiculesByAgence();
 }
