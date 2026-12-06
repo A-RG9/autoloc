@@ -3,11 +3,14 @@ package tn.esprit.autolocapi.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestMapping;
+import tn.esprit.autolocapi.domain.CategorieVehicule;
 import tn.esprit.autolocapi.domain.Equipement;
+import tn.esprit.autolocapi.domain.StatutVehicule;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.EquipementRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 
@@ -72,6 +75,59 @@ public class IVehiculeServiceImp implements IVehiculeService {
             return vehiculeRepository.save(vehicule);
         }
         return null;
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> rechercherVehiculesParMarqueContenant(String texte) {
+        return vehiculeRepository.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> rechercherVehiculesParModeleCommencantPar(String prefix) {
+        return vehiculeRepository.findByModeleStartingWith(prefix);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesByMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(
+                CategorieVehicule.SUV,
+                CategorieVehicule.BERLINE
+        );
+    }
+
+    @Override
+    public List<Vehicule> getVehiculesDisponiblesOrderByTarifAsc() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getAllVehiculesOrderByTarifDesc() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
     }
 
 }

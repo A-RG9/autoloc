@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import tn.esprit.autolocapi.domain.Reservation;
 import tn.esprit.autolocapi.repository.ReservationRepository;
 
+import java.time.LocalDate;
 import java.util.List;
 @RequestMapping("/api/reservations")
 @Service
@@ -39,5 +40,15 @@ public class IReservationServiceImp implements IReservationService {
     public void SupprimerReservationById(Long id) {
         reservationRepository.deleteById(id);
 
+    }
+
+    @Override
+    public List<Reservation> getReservationsDateDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> getReservationsDateFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }
