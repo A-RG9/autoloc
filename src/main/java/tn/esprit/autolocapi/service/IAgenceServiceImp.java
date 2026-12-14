@@ -1,12 +1,14 @@
 package tn.esprit.autolocapi.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestMapping;
 import tn.esprit.autolocapi.domain.Agence;
 import tn.esprit.autolocapi.domain.Vehicule;
 import tn.esprit.autolocapi.repository.AgenceRepository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -50,5 +52,11 @@ public class IAgenceServiceImp implements IAgenceService {
             v.setAgence(agence);
         }
         return agenceRepository.save(agence);
+    }
+
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        int nb = agenceRepository.findAll().size();
+        System.out.println("Suivi agences (" + LocalDateTime.now() + ") - Total : " + nb);
     }
 }

@@ -1,6 +1,7 @@
 package tn.esprit.autolocapi.service;
 
 import lombok.AllArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestMapping;
 import tn.esprit.autolocapi.domain.CategorieVehicule;
@@ -11,6 +12,7 @@ import tn.esprit.autolocapi.repository.EquipementRepository;
 import tn.esprit.autolocapi.repository.VehiculeRepository;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 
 
@@ -138,6 +140,18 @@ public class IVehiculeServiceImp implements IVehiculeService {
     @Override
     public List<Object[]> countVehiculesByAgence() {
         return vehiculeRepository.countVehiculesByAgence();
+    }
+
+    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+    public void actualiserEtatVehicules() {
+        int nb = vehiculeRepository.findAll().size();
+        System.out.println("Actualisation véhicules (" + LocalDateTime.now() + ") : " + nb);
+    }
+
+    @Scheduled(cron = "0 0 9 * * MON")
+    public void genererRapportVehicules() {
+        int nb = vehiculeRepository.findAll().size();
+        System.out.println("Rapport véhicules (" + LocalDateTime.now() + ") - Total : " + nb);
     }
 
 }
