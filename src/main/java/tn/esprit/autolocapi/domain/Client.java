@@ -24,19 +24,19 @@ public class Client {
     @Column(nullable = false,length = 30)
     private String nom;
 
-    @Column(nullable = false,length = 30)
+    @Column(length = 30)
     private String prenom;
 
-    @Column(nullable = false,length = 30)
+    @Column(length = 30)
     private String email;
 
-    @Column(nullable = false,length = 10)
+    @Column(length = 10)
     private String telephone;
 
-    @Column(nullable = false,length = 12)
+    @Column(length = 30)
     private String numPermis;
 
-    @Column(nullable = false)
+    @Column(length = 30)
     private LocalDate dateInscription;
 
     @JsonIgnore
